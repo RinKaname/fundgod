@@ -288,7 +288,7 @@ export default function App() {
       const aumForFund = gameState.aum * aumShare;
       const strategyCapacity = strategy.capacity * 1000000;
       const utilizationRatio = aumForFund / strategyCapacity;
-      const aumScaleMultiplier = 1 + utilizationRatio;
+      const aumScaleMultiplier = 1 + utilizationRatio * 10;
       const costAfterScaling = baseCost * aumScaleMultiplier;
       const finalCostBeforeDiscount = Math.max(baseCost, costAfterScaling);
       const cooDiscount = gameState.team.includes('coo') ? 0.5 : 1.0;
@@ -1675,7 +1675,7 @@ export default function App() {
                     const aumForFund = gameState.aum * aumShare;
                     const strategyCapacity = strategy.capacity * 1000000;
                     const utilizationRatio = aumForFund / strategyCapacity;
-                    const aumScaleMultiplier = 1 + utilizationRatio;
+                    const aumScaleMultiplier = 1 + utilizationRatio * 10;
                     const costAfterScaling = baseCost * aumScaleMultiplier;
                     const finalCostBeforeDiscount = Math.max(baseCost, costAfterScaling);
                     const cooDiscount = gameState.team.includes('coo') ? 0.5 : 1.0;
@@ -1717,7 +1717,7 @@ export default function App() {
                       const aumForFund = gameState.aum * aumShare;
                       const strategyCapacity = strategy.capacity * 1000000;
                       const utilizationRatio = aumForFund / strategyCapacity;
-                      const aumScaleMultiplier = 1 + utilizationRatio;
+                      const aumScaleMultiplier = 1 + utilizationRatio * 10;
                       const costAfterScaling = baseCost * aumScaleMultiplier;
                       const finalCostBeforeDiscount = Math.max(baseCost, costAfterScaling);
                       const cooDiscount = gameState.team.includes('coo') ? 0.5 : 1.0;
@@ -1775,7 +1775,7 @@ export default function App() {
               const aumForFund = gameState.aum * aumShare;
               const strategyCapacity = strategy.capacity * 1000000;
               const utilizationRatio = aumForFund / strategyCapacity;
-              const aumScaleMultiplier = 1 + utilizationRatio;
+              const aumScaleMultiplier = 1 + utilizationRatio * 10;
               const costAfterScaling = baseCost * aumScaleMultiplier;
               const finalCostBeforeDiscount = Math.max(baseCost, costAfterScaling);
               const cooDiscount = gameState.team.includes('coo') ? 0.5 : 1.0;
