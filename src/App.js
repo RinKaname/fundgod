@@ -288,7 +288,7 @@ export default function App() {
       const aumForFund = gameState.aum * aumShare;
       const strategyCapacity = strategy.capacity * 1000000;
       const utilizationRatio = aumForFund / strategyCapacity;
-      const aumScaleMultiplier = 1 + utilizationRatio;
+      const aumScaleMultiplier = 1 + utilizationRatio * 10;
       const costAfterScaling = baseCost * aumScaleMultiplier;
       const finalCostBeforeDiscount = Math.max(baseCost, costAfterScaling);
       const cooDiscount = gameState.team.includes('coo') ? 0.5 : 1.0;
@@ -777,7 +777,7 @@ export default function App() {
             <p className="text-lg text-slate-400 mb-2">
               {gameState.yearEndHistory.length} Years • {(gameState.yearEndHistory.reduce((sum, r) => sum + r.annualReturn, 0) / gameState.yearEndHistory.length * 100).toFixed(1)}% Average Annual Returns
             </p>
-
+            
             <div className="bg-gradient-to-r from-yellow-900/30 to-amber-900/30 border border-yellow-500/30 rounded-xl p-4 mb-6">
               <div className="text-sm text-yellow-200 mb-3 font-semibold">Victory Conditions Met:</div>
               <div className="grid grid-cols-2 gap-3 text-sm">
@@ -855,7 +855,7 @@ export default function App() {
           <p className="text-xl text-slate-300 mb-4">
             {gameState.gpCash < 0 ? 'GP ran out of operating capital' : gameState.complianceScore < 0.1 ? 'Compliance score fell below minimum threshold' : gameState.aum < 1000000 ? gameState.collapseReason || 'AUM Below Minimum Threshold' : 'LP satisfaction collapsed below survival threshold'}
           </p>
-
+          
           {gameState.gpCash < 0 && <div className="bg-slate-800/50 rounded-lg p-4 mb-8 text-left">
               <p className="text-sm text-slate-400 mb-2">
                 <strong className="text-slate-300">What happened:</strong> Your fund's GP cash reserves were completely depleted by operational expenses, unable to cover monthly costs.
@@ -867,7 +867,7 @@ export default function App() {
                 <div className="text-xs text-slate-400 text-center">Monthly Costs > GP Cash Available</div>
               </div>
             </div>}
-
+          
           {gameState.complianceScore < 0.1 && <div className="bg-slate-800/50 rounded-lg p-4 mb-8 text-left">
               <p className="text-sm text-slate-400 mb-2">
                 <strong className="text-slate-300">What happened:</strong> Your fund's compliance score fell below 10% - the minimum threshold required by regulators to continue operations.
@@ -879,7 +879,7 @@ export default function App() {
                 <div className="text-xs text-slate-400 text-center">Compliance Score: {(gameState.complianceScore * 100).toFixed(1)}% {'<'} 10% Minimum</div>
               </div>
             </div>}
-
+          
           {gameState.lpSatisfaction < 0.1 && gameState.aum >= 1000000 && gameState.complianceScore >= 0.1 && gameState.gpCash >= 0 && <div className="bg-slate-800/50 rounded-lg p-4 mb-8 text-left">
               <p className="text-sm text-slate-400 mb-2">
                 <strong className="text-slate-300">What happened:</strong> Your LP satisfaction dropped below 10% - LPs lost all confidence in the fund's ability to deliver returns.
@@ -1675,7 +1675,7 @@ export default function App() {
                     const aumForFund = gameState.aum * aumShare;
                     const strategyCapacity = strategy.capacity * 1000000;
                     const utilizationRatio = aumForFund / strategyCapacity;
-                    const aumScaleMultiplier = 1 + utilizationRatio;
+                    const aumScaleMultiplier = 1 + utilizationRatio * 10;
                     const costAfterScaling = baseCost * aumScaleMultiplier;
                     const finalCostBeforeDiscount = Math.max(baseCost, costAfterScaling);
                     const cooDiscount = gameState.team.includes('coo') ? 0.5 : 1.0;
@@ -1775,7 +1775,7 @@ export default function App() {
               const aumForFund = gameState.aum * aumShare;
               const strategyCapacity = strategy.capacity * 1000000;
               const utilizationRatio = aumForFund / strategyCapacity;
-              const aumScaleMultiplier = 1 + utilizationRatio;
+              const aumScaleMultiplier = 1 + utilizationRatio * 10;
               const costAfterScaling = baseCost * aumScaleMultiplier;
               const finalCostBeforeDiscount = Math.max(baseCost, costAfterScaling);
               const cooDiscount = gameState.team.includes('coo') ? 0.5 : 1.0;
@@ -1962,3 +1962,4 @@ export default function App() {
           </div>}
       </div>
     </div>;
+}
